@@ -1,0 +1,38 @@
+mutation SeedDatabase @transaction {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      username: "musiclover",
+      email: "music@example.com"
+    }
+  ])
+  artist_insertMany(data: [
+    {
+      id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      name: "The Echoes"
+    }
+  ])
+  song_insertMany(data: [
+    {
+      id: "b1f7d988-d20a-42c9-95e2-8924b1a03f44",
+      title: "Morning Sun",
+      audioUrl: "https://storage.googleapis.com/audio/morning-sun.mp3",
+      duration: 180,
+      artist: { id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11" }
+    }
+  ])
+  playlist_insertMany(data: [
+    {
+      id: "c2a8e455-88f1-4775-9243-774488339900",
+      name: "My Favorites",
+      user: { id: "550e8400-e29b-41d4-a716-446655440000" }
+    }
+  ])
+  playlistSong_insertMany(data: [
+    {
+      playlist: { id: "c2a8e455-88f1-4775-9243-774488339900" },
+      song: { id: "b1f7d988-d20a-42c9-95e2-8924b1a03f44" },
+      addedAt_expr: "request.time"
+    }
+  ])
+}

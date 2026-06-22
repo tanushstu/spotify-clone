@@ -1,0 +1,37 @@
+mutation CreateArtist($name: String!, $bio: String, $websiteUrl: String) @auth(level: USER) {
+  artist_insert(data: { name: $name, bio: $bio, websiteUrl: $websiteUrl })
+}
+
+mutation AddSongToPlaylist($playlistId: UUID!, $songId: UUID!) @auth(level: USER) {
+  playlistSong_insert(
+    data: {
+      playlistId: $playlistId,
+      songId: $songId,
+      addedAt_expr: "request.time"
+    }
+  )
+}
+
+query GetUserPlaylists @auth(level: USER) {
+  playlists(where: { user: { id: { eq_expr: "auth.uid" } } }) {
+    name
+    description
+    songs_via_PlaylistSong {
+      title
+      artist {
+        name
+      }
+    }
+  }
+}
+
+query SearchSongsByArtist($artistName: String!) @auth(level: PUBLIC) {
+  songs(where: { artist: { name: { contains: $artistName } } }) {
+    title
+    duration
+    audioUrl
+    artist {
+      name
+    }
+  }
+}

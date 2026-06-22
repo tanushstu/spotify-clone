@@ -1,0 +1,38 @@
+type User @table {
+  username: String!
+  email: String!
+  profileImageUrl: String
+}
+
+type Artist @table {
+  name: String!
+  bio: String
+  websiteUrl: String
+}
+
+type Song @table {
+  title: String!
+  audioUrl: String!
+  duration: Int!
+  albumArtUrl: String
+  releaseDate: Date
+  artist: Artist!
+}
+
+type Playlist @table {
+  name: String!
+  description: String
+  isPublic: Boolean
+  user: User!
+}
+
+type PlaylistSong @table(key: ["playlist", "song"]) {
+  playlist: Playlist!
+  song: Song!
+  addedAt: Timestamp!
+}
+
+type Follow @table(key: ["user", "artist"]) {
+  user: User!
+  artist: Artist!
+}
